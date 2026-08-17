@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────
+   DESIGN TOKENS — Minimal Monochrome Edition
+   (Ditta-inspired)
+   ───────────────────────────────────────────── */
+:root {
+  /* Pure monochrome palette */
+  --white:        #FFFFFF;
+  --off-white:    #F7F7F7;
+  --light-gray:   #EFEFEF;
+  --mid-gray:     #999999;
+  --dark-gray:    #444444;
+  --charcoal:     #222222;
+  --black:        #111111;
+
+  /* Aliases */
+  --bg:           var(--white);
+  --surface:      var(--off-white);
+  --border:       #E5E5E5;
+  --text-primary: var(--charcoal);
+  --text-muted:   var(--mid-gray);
+
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans:  'Inter', system-ui, sans-serif;
+
+  /* Type scale */
+  --text-hero:    clamp(48px, 6vw, 96px);   /* Product name */
+  --text-display: clamp(36px, 4vw, 64px);
+  --text-subhead: clamp(22px, 2.5vw, 32px);
+  --text-body:    15px;
+  --text-small:   12px;
+  --text-xs:      11px;
+
+  /* Spacing */
+  --leading-tight:  1.05;
+  --leading-body:   1.65;
+  --tracking-wide:  0.12em;
+  --tracking-wider: 0.2em;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── TYPE HELPERS ── */
+.t-hero {
+  font-family: var(--font-serif);
+  font-size: var(--text-hero);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  color: var(--black);
+}
+
+.t-display {
+  font-family: var(--font-serif);
+  font-size: var(--text-display);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--black);
+}
+
+.t-subhead {
+  font-family: var(--font-serif);
+  font-size: var(--text-subhead);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--charcoal);
+}
+
+.t-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  color: var(--mid-gray);
+}
+
+.t-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 300;
+  line-height: var(--leading-body);
+  color: var(--text-muted);
+}
+
+/* ── VERTICAL ROTATED SIDEBAR TEXT ── */
+.sidebar-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  user-select: none;
+}
+
+/* ── BUTTONS ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+.btn-primary:hover  { background: var(--charcoal); }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--black);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 13px 24px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.btn-outline:hover { border-color: var(--charcoal); }
+
+/* ── UTILITIES ── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+*:focus-visible { outline: 1px solid var(--charcoal); outline-offset: 3px; }
+
+/* Image treatment — slight grayscale for mono feel */
+.img-mono {
+  filter: grayscale(25%) contrast(1.05);
+  transition: filter 0.5s ease;
+}
+.img-mono:hover { filter: grayscale(0%) contrast(1); }
