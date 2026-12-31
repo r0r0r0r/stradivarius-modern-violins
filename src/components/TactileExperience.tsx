@@ -1,9 +1,9 @@
 import React from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
-import scrollImg from '../assets/images/violin-scroll.png';
-import ribsImg from '../assets/images/violin-ribs.png';
-import backplateImg from '../assets/images/violin-backplate.png';
+import scrollImg from '../assets/images/violin-scroll.webp';
+import ribsImg from '../assets/images/violin-ribs.webp';
+import backplateImg from '../assets/images/violin-backplate.webp';
 
 const viewerImages = [
   { id: 1, src: scrollImg,     label: 'The Scroll & Pegbox' },

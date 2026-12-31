@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { usePizzicato } from '../hooks/usePizzicato';
-import heroLight from '../assets/images/hero-light.png';
+import heroLight from '../assets/images/hero-light.webp';
 
 // Circular badge overlaid on hero (large version)
 function HeroBadge() {

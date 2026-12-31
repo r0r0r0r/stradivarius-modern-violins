@@ -123,7 +123,7 @@ export function PDFDrawer({ resource, onClose }: PDFDrawerProps) {
                 )}
                 <div className="bg-[#141414] px-5 py-4">
                   <p className="t-small mb-1" style={{ fontSize: 10 }}>Format</p>
-                  <p className="text-[var(--ivory)] text-sm font-medium">PDF · A4</p>
+                  <p className="text-[var(--ivory)] text-sm font-medium">Web guide · printable</p>
                 </div>
               </div>
 
@@ -131,7 +131,7 @@ export function PDFDrawer({ resource, onClose }: PDFDrawerProps) {
               <div className="border border-white/8 mb-8 overflow-hidden" style={{ height: 280 }}>
                 <div className="px-4 py-2 border-b border-white/8 flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-[var(--varnish-gold)]/60" />
-                  <span className="t-small text-[var(--ivory-dim)]" style={{ fontSize: 10 }}>First Page Preview</span>
+                  <span className="t-small text-[var(--ivory-dim)]" style={{ fontSize: 10 }}>Preview</span>
                 </div>
                 <iframe
                   src={resource.pdfUrl}

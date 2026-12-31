@@ -3,9 +3,10 @@ import { Eye, Download } from 'lucide-react';
 import { usePizzicato } from '../hooks/usePizzicato';
 import { PDFDrawer } from '../components/PDFDrawer';
 import { Navbar } from '../components/Navbar';
-import careThumb from '../assets/images/care-guide.png';
-import sheetThumb from '../assets/images/sheet-music.png';
-import scalesThumb from '../assets/images/scales-guide.png';
+import { Footer } from '../components/Footer';
+import careThumb from '../assets/images/care-guide.webp';
+import sheetThumb from '../assets/images/sheet-music.webp';
+import scalesThumb from '../assets/images/scales-guide.webp';
 
 interface Resource {
   id: number;
@@ -26,8 +27,7 @@ const RESOURCES: Resource[] = [
     subtitle: 'Daily care, humidity control, and when to visit a luthier.',
     tag: 'Care & Maintenance',
     thumb: careThumb,
-    pdfUrl: '/care-guide.html',
-    pages: 3,
+    pdfUrl: '/guides/violin-care.html',
   },
   {
     id: 2,
@@ -35,10 +35,9 @@ const RESOURCES: Resource[] = [
     subtitle: 'Two-octave major & minor scales across all positions.',
     tag: 'Sheet Music',
     thumb: sheetThumb,
-    pdfUrl: '/care-guide.html',
+    pdfUrl: '/guides/essential-scales.html',
     difficulty: 'Grade 4–6',
     keySignature: 'All Keys',
-    pages: 8,
   },
   {
     id: 3,
@@ -46,9 +45,8 @@ const RESOURCES: Resource[] = [
     subtitle: 'A visual guide to correct bow-hold and shifting technique.',
     tag: 'Technique',
     thumb: scalesThumb,
-    pdfUrl: '/care-guide.html',
+    pdfUrl: '/guides/posture-and-left-hand.html',
     difficulty: 'Beginner – Intermediate',
-    pages: 5,
   },
   {
     id: 4,
@@ -56,8 +54,7 @@ const RESOURCES: Resource[] = [
     subtitle: 'Dark vs light rosin — choosing for your climate and playing style.',
     tag: 'Accessories',
     thumb: careThumb,
-    pdfUrl: '/care-guide.html',
-    pages: 2,
+    pdfUrl: '/guides/rosin-selection.html',
   },
   {
     id: 5,
@@ -65,8 +62,7 @@ const RESOURCES: Resource[] = [
     subtitle: 'How the violin evolved over four centuries.',
     tag: 'History',
     thumb: sheetThumb,
-    pdfUrl: '/care-guide.html',
-    pages: 12,
+    pdfUrl: '/guides/violin-history.html',
   },
   {
     id: 6,
@@ -74,8 +70,7 @@ const RESOURCES: Resource[] = [
     subtitle: 'Dominant, Evah Pirazzi, Vision Titanium — compared in depth.',
     tag: 'Accessories',
     thumb: scalesThumb,
-    pdfUrl: '/care-guide.html',
-    pages: 4,
+    pdfUrl: '/guides/string-comparison.html',
   },
 ];
 
@@ -116,7 +111,7 @@ export function AcademyPage() {
           A Library of<br />Living Knowledge
         </h1>
         <p className="t-body max-w-xl mx-auto" style={{ fontSize: 16 }}>
-          Free scales, sheet music, care guides, and technique resources — curated for the dedicated student and the seasoned professional.
+          Free scales, practice notes, care guides, and technique resources — curated for the dedicated student and the seasoned professional.
         </p>
       </header>
 
@@ -214,6 +209,7 @@ export function AcademyPage() {
           ))}
         </div>
       </main>
+      <Footer />
 
       {/* PDF Side Drawer */}
       <PDFDrawer resource={selectedResource} onClose={() => setSelectedResource(null)} />

@@ -1,5 +1,6 @@
+import { Link } from 'react-router-dom';
 import React from 'react';
-import rosinImg from '../assets/images/rosin-dust.png';
+import rosinImg from '../assets/images/rosin-dust.webp';
 
 export function Craftsmanship() {
   return (
@@ -17,12 +18,13 @@ export function Craftsmanship() {
           <p className="t-body mb-10">
             Our varnishing technique pays homage to the Cremonese masters, creating a deep, luminous finish that not only protects but enhances the acoustic properties of every instrument.
           </p>
-          <button
+          <Link
+            to="/workshop"
             className="text-xs uppercase tracking-widest border-b pb-1 transition-colors duration-300"
             style={{ color: '#1B3829', borderColor: '#C9A84C', letterSpacing: '0.2em' }}
           >
             Discover the Workshop
-          </button>
+          </Link>
         </div>
 
         <div className="relative group">

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import { usePizzicato } from '../hooks/usePizzicato';
 
@@ -22,6 +23,7 @@ const STEPS = [
 
 export function TrialWorkflow() {
   const { play } = usePizzicato();
+  const navigate = useNavigate();
 
   return (
     <section className="py-24 px-8" style={{ background: '#1B3829' }}>
@@ -37,10 +39,10 @@ export function TrialWorkflow() {
           You cannot truly know an instrument until you've played it at home. Our trial programme was built on that principle.
         </p>
 
-        <div className="relative flex items-start justify-between gap-0">
+        <div className="relative flex flex-col sm:flex-row items-center sm:items-start justify-between gap-10 sm:gap-0">
           {/* Connector */}
           <div
-            className="absolute top-[22px] left-[calc(100%/6)] right-[calc(100%/6)] h-[1px]"
+            className="hidden sm:block absolute top-[22px] left-[calc(100%/6)] right-[calc(100%/6)] h-[1px]"
             style={{ background: 'linear-gradient(to right, #C9A84C, rgba(201,168,76,0.3), rgba(201,168,76,0.1))' }}
           />
 
@@ -66,7 +68,7 @@ export function TrialWorkflow() {
         </div>
 
         <button
-          onClick={play}
+          onClick={() => { play(); navigate('/collection'); }}
           className="mt-20 px-10 py-4 text-sm uppercase tracking-widest font-medium transition-all duration-300 active:scale-95"
           style={{
             background: '#C9A84C',

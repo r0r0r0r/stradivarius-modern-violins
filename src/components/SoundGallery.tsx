@@ -1,7 +1,7 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Play, Square } from 'lucide-react';
 import { usePizzicato } from '../hooks/usePizzicato';
-import violin1 from '../assets/images/gallery-violin-1.png';
+import violin1 from '../assets/images/gallery-violin-1.webp';
 
 const galleryItems = [
   { id: 1, name: 'The "Il Cannone" Replica',        year: '1743', img: violin1 },
@@ -28,7 +28,7 @@ function GalleryCard({ item, playingId, onPlay }: { item: typeof galleryItems[0]
           style={{ filter: 'drop-shadow(0 8px 24px rgba(0,0,0,0.2))' }}
         />
         <div
-          className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          className="absolute inset-0 flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300"
           style={{ background: 'rgba(27,56,41,0.3)' }}
         >
           <button
@@ -78,10 +78,41 @@ function GalleryCard({ item, playingId, onPlay }: { item: typeof galleryItems[0]
 export function SoundGallery() {
   const [playingId, setPlayingId] = useState<number | null>(null);
   const { play: pizzicato } = usePizzicato();
+  const audio = useRef<AudioContext | null>(null);
+  const stop = () => { audio.current?.close(); audio.current = null; };
+  useEffect(() => stop, []);
 
   const handlePlay = (id: number) => {
+    stop();
+    if (playingId === id) { setPlayingId(null); return; }
     pizzicato();
-    setPlayingId(playingId === id ? null : id);
+    setPlayingId(id);
+
+    const ctx = new AudioContext();
+    audio.current = ctx;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = [1400, 2600, 3800][id - 1];
+    filter.connect(ctx.destination);
+    [196, 293.66, 440, 659.25, 440].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const vibrato = ctx.createOscillator();
+      const depth = ctx.createGain();
+      const t = ctx.currentTime + i * 0.6;
+      osc.type = 'sawtooth';
+      osc.frequency.value = freq;
+      vibrato.frequency.value = 5.5;
+      depth.gain.value = freq * 0.006;
+      vibrato.connect(depth).connect(osc.frequency);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.12, t + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+      osc.connect(gain).connect(filter);
+      osc.start(t); osc.stop(t + 0.75);
+      vibrato.start(t); vibrato.stop(t + 0.75);
+      if (i === 4) osc.onended = () => setPlayingId(null);
+    });
   };
 
   return (
@@ -90,6 +121,7 @@ export function SoundGallery() {
         <div className="text-center mb-16">
           <p className="t-label mb-4">Interactive Gallery</p>
           <h3 className="t-subhead" style={{ color: '#1B3829', fontStyle: 'italic' }}>Hear the Difference</h3>
+          <p className="t-body text-sm mt-2">Illustrative synthesized tones, not recordings.</p>
           <p className="t-body text-sm mt-2 md:hidden" style={{ color: '#9B8B6A' }}>Swipe to explore</p>
         </div>
 

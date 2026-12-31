@@ -1,24 +1,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Navbar } from '../components/Navbar';
+import { Footer } from '../components/Footer';
+import { useNavigate } from 'react-router-dom';
 import { usePizzicato } from '../hooks/usePizzicato';
-import violin1 from '../assets/images/gallery-violin-1.png';
-import scrollImg from '../assets/images/violin-scroll.png';
-import ribsImg from '../assets/images/violin-ribs.png';
-import backplateImg from '../assets/images/violin-backplate.png';
-import heroImg from '../assets/images/hero-violin.png';
-
-/* ── Types ── */
-interface Instrument {
-  id: number;
-  name: string;
-  origin: string;
-  level: string;
-  character: string;
-  price: string;
-  fullImg: string;
-  detailImg: string;
-  span: 'tall' | 'wide' | 'square'; // grid layout hint
-}
+import { INSTRUMENTS, formatPrice, type Instrument } from '../data';
 
 type FilterKey = 'level' | 'character' | 'origin';
 
@@ -35,16 +20,6 @@ const MOOD_CLASSES: Record<string, string> = {
   'Bright & Brilliant': 'mood-bright',
   'Balanced':           'mood-balanced',
 };
-
-/* ── Data ── */
-const INSTRUMENTS: Instrument[] = [
-  { id: 1, name: '"Il Cannone" Replica',      origin: 'Italian',      level: 'Master',        character: 'Dark & Sultry',      price: '£28,000', fullImg: violin1,     detailImg: scrollImg,     span: 'tall' },
-  { id: 2, name: 'Messiah Tribute 1716',       origin: 'Italian',      level: 'Professional',  character: 'Balanced',           price: '£14,500', fullImg: violin1,     detailImg: ribsImg,       span: 'square' },
-  { id: 3, name: 'Lord Wilton Model',          origin: 'French',       level: 'Professional',  character: 'Bright & Brilliant', price: '£18,000', fullImg: violin1,     detailImg: backplateImg,  span: 'square' },
-  { id: 4, name: 'Conservatory Arc Model',     origin: 'German',       level: 'Conservatory',  character: 'Balanced',           price: '£6,800',  fullImg: heroImg,     detailImg: scrollImg,     span: 'wide' },
-  { id: 5, name: 'Baroque Student Series I',   origin: 'Contemporary', level: 'Student',       character: 'Bright & Brilliant', price: '£1,900',  fullImg: violin1,     detailImg: ribsImg,       span: 'square' },
-  { id: 6, name: 'Grand Cremonese Workshop',   origin: 'Italian',      level: 'Conservatory',  character: 'Dark & Sultry',      price: '£9,200',  fullImg: backplateImg,detailImg: scrollImg,     span: 'tall' },
-];
 
 const LEVELS     = ['Student', 'Conservatory', 'Professional', 'Master'];
 const CHARACTERS = ['Bright & Brilliant', 'Dark & Sultry', 'Balanced'];
@@ -72,6 +47,8 @@ function FilterChip({ label, active, onClick }: { label: string; active: boolean
 function InstrumentCard({ item }: { item: Instrument }) {
   const [hovered, setHovered] = useState(false);
   const { play } = usePizzicato();
+  const navigate = useNavigate();
+  const open = () => { play(); navigate(`/collection/${item.id}`); };
 
   const gridClass = {
     tall:   'row-span-2',
@@ -82,6 +59,7 @@ function InstrumentCard({ item }: { item: Instrument }) {
   return (
     <article
       className={`group relative overflow-hidden bg-[#111] border border-white/5 cursor-pointer transition-all duration-500 hover:border-[var(--varnish-gold)]/25 ${gridClass}`}
+      onClick={open}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{ minHeight: item.span === 'tall' ? 640 : 320 }}
@@ -122,10 +100,10 @@ function InstrumentCard({ item }: { item: Instrument }) {
           {item.name}
         </h3>
         <p className="font-serif italic text-[var(--varnish-gold)] mb-6" style={{ fontSize: 'clamp(20px, 2.5vw, 28px)' }}>
-          {item.price}
+          {formatPrice(item.price)}
         </p>
         <button
-          onClick={play}
+          onClick={(e) => { e.stopPropagation(); play(); navigate(`/inquire?instrument=${item.id}`); }}
           className="px-8 py-3 border border-[var(--varnish-gold)] text-[var(--varnish-gold)] text-xs uppercase tracking-widest hover:bg-[var(--varnish-gold)] hover:text-[#0A0A0A] transition-all duration-300 active:scale-95"
         >
           Inquire
@@ -169,7 +147,7 @@ export function CollectionPage() {
     if (filters.level     && i.level     !== filters.level)     return false;
     if (filters.character && i.character !== filters.character) return false;
     if (filters.origin    && i.origin    !== filters.origin)    return false;
-    if (parseInt(i.price.replace(/\D/g, '')) > filters.priceMax) return false;
+    if (i.price > filters.priceMax) return false;
     return true;
   });
 
@@ -188,7 +166,7 @@ export function CollectionPage() {
       </header>
 
       {/* ── HORIZONTAL FILTER BAR ── */}
-      <div className="sticky top-[61px] z-30 border-b border-white/8 backdrop-blur-md" style={{ background: 'rgba(10,10,10,0.85)' }}>
+      <div className="lg:sticky lg:top-[61px] z-30 border-b border-white/8 backdrop-blur-md" style={{ background: 'rgba(10,10,10,0.85)' }}>
         <div className="max-w-7xl mx-auto px-8 py-4 flex flex-wrap items-center gap-x-10 gap-y-4">
 
           {/* Level */}
@@ -274,19 +252,14 @@ export function CollectionPage() {
             </button>
           </div>
         ) : (
-          <div
-            className="grid gap-4"
-            style={{
-              gridTemplateColumns: 'repeat(4, 1fr)',
-              gridAutoRows: '320px',
-            }}
-          >
+          <div className="collection-grid">
             {filtered.map((item) => (
               <InstrumentCard key={item.id} item={item} />
             ))}
           </div>
         )}
       </main>
+      <Footer />
     </div>
   );
 }

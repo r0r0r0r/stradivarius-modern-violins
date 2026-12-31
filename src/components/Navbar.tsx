@@ -1,21 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { usePizzicato } from '../hooks/usePizzicato';
+import { useBag } from '../hooks/useBag';
 
 // Inline Icons
-const IconSearch = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-  </svg>
-);
 const IconBag = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
     <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path>
-  </svg>
-);
-const IconUser = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
   </svg>
 );
 const IconMenu = () => (
@@ -30,10 +21,12 @@ const IconX = () => (
 );
 
 const NAV_LINKS = [
-  { label: 'Violins',    to: '/collection' },
-  { label: 'Bows',       to: '/bows' },
-  { label: 'Packaging',  to: '/packaging' },
-  { label: 'About Us',   to: '/about' },
+  { label: 'Violins',   to: '/collection' },
+  { label: 'Bows',      to: '/bows' },
+  { label: 'Workshop',  to: '/workshop' },
+  { label: 'Academy',   to: '/academy' },
+  { label: 'Packaging', to: '/packaging' },
+  { label: 'About Us',  to: '/about' },
 ];
 
 export function Navbar() {
@@ -41,6 +34,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const { play } = usePizzicato();
   const location = useLocation();
+  const count = useBag().length;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -60,7 +54,7 @@ export function Navbar() {
       }}
     >
       <div
-        className="max-w-screen-xl mx-auto px-8 flex items-center justify-between"
+        className="max-w-screen-xl mx-auto px-5 sm:px-8 flex items-center justify-between"
         style={{ height: 64 }}
       >
         {/* ── LOGO ── */}
@@ -76,11 +70,11 @@ export function Navbar() {
             textDecoration: 'none',
           }}
         >
-          ditta
+          Stradivarius Modern
         </Link>
 
         {/* ── DESKTOP NAV ── */}
-        <nav className="hidden md:flex items-center gap-10">
+        <nav className="hidden lg:flex items-center gap-8">
           {NAV_LINKS.map((link) => {
             const isActive = location.pathname === link.to;
             return (
@@ -108,19 +102,15 @@ export function Navbar() {
 
         {/* ── ICONS ── */}
         <div className="flex items-center gap-5">
-          <button onClick={play} aria-label="Search" style={{ color: 'var(--charcoal)', lineHeight: 1 }}>
-            <IconSearch />
-          </button>
-          <button onClick={play} aria-label="Bag" style={{ color: 'var(--charcoal)', lineHeight: 1 }}>
+          <Link to="/bag" onClick={play} aria-label={`Bag, ${count} items`} className="relative" style={{ color: 'var(--charcoal)', lineHeight: 1 }}>
             <IconBag />
-          </button>
-          <button onClick={play} aria-label="Account" className="hidden md:block" style={{ color: 'var(--charcoal)', lineHeight: 1 }}>
-            <IconUser />
-          </button>
+            {count > 0 && <span className="absolute -top-2 -right-2 text-[10px] bg-black text-white rounded-full w-4 h-4 flex items-center justify-center">{count}</span>}
+          </Link>
 
           {/* Mobile hamburger */}
           <button
-            className="md:hidden"
+            className="lg:hidden"
+            aria-label="Menu"
             onClick={() => { play(); setMenuOpen((o) => !o); }}
             style={{ color: 'var(--charcoal)' }}
           >
@@ -131,7 +121,7 @@ export function Navbar() {
 
       {/* ── MOBILE MENU ── */}
       <div
-        className={`md:hidden overflow-hidden transition-all duration-400 ${menuOpen ? 'max-h-64' : 'max-h-0'}`}
+        className={`lg:hidden overflow-hidden transition-all duration-400 ${menuOpen ? 'max-h-96' : 'max-h-0'}`}
         style={{ background: 'var(--white)', borderTop: '1px solid var(--border)' }}
       >
         {NAV_LINKS.map((link) => (

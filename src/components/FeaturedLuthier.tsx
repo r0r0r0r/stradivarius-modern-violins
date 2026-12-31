@@ -1,5 +1,6 @@
+import { Link } from 'react-router-dom';
 import React, { useEffect, useRef, useState } from 'react';
-import luthierImg from '../assets/images/luthier-carving.png';
+import luthierImg from '../assets/images/luthier-carving.webp';
 
 export function FeaturedLuthier() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -44,12 +45,13 @@ export function FeaturedLuthier() {
           <p className="t-body mb-10">
             Our luthiers trained in Cremona bring decades of traditional craft to every instrument — work that cannot be replicated by machine or mass production.
           </p>
-          <button
+          <Link
+            to="/about"
             className="text-xs uppercase tracking-widest border-b pb-1 transition-colors duration-300"
             style={{ color: '#1B3829', borderColor: '#C9A84C', letterSpacing: '0.2em' }}
           >
             Meet the Masters
-          </button>
+          </Link>
         </div>
       </div>
     </section>

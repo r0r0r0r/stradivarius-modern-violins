@@ -1,40 +1,33 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { FeaturedLuthier } from './components/FeaturedLuthier';
-import { TactileExperience } from './components/TactileExperience';
-import { SoundGallery } from './components/SoundGallery';
-import { Craftsmanship } from './components/Craftsmanship';
-import { TrialWorkflow } from './components/TrialWorkflow';
+import { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { HomePage } from './pages/HomePage';
 import { AcademyPage } from './pages/AcademyPage';
 import { CollectionPage } from './pages/CollectionPage';
 import { ProductPage } from './pages/ProductPage';
+import { AboutPage, BagPage, BowsPage, InquirePage, NotFoundPage, PackagingPage, WorkshopPage } from './pages/InfoPages';
 
-function HomePage() {
-  return <ProductPage />;
-}
-
-function PlaceholderPage({ title }: { title: string }) {
-  return (
-    <div className="bg-white min-h-screen">
-      <Navbar />
-      <div className="flex items-center justify-center h-screen text-gray-300 font-serif text-2xl italic">
-        {title} — Coming Soon
-      </div>
-    </div>
-  );
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [pathname]);
+  return null;
 }
 
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/academy" element={<AcademyPage />} />
         <Route path="/collection" element={<CollectionPage />} />
-        <Route path="/workshop" element={<PlaceholderPage title="The Workshop" />} />
-        <Route path="/inquire" element={<PlaceholderPage title="Inquire" />} />
+        <Route path="/collection/:id" element={<ProductPage />} />
+        <Route path="/academy" element={<AcademyPage />} />
+        <Route path="/bows" element={<BowsPage />} />
+        <Route path="/workshop" element={<WorkshopPage />} />
+        <Route path="/packaging" element={<PackagingPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/inquire" element={<InquirePage />} />
+        <Route path="/bag" element={<BagPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Router>
   );
